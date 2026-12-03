@@ -1,0 +1,18 @@
+dependencies {
+	api 'org.jgrapht:jgrapht-core'
+	api 'org.apache.groovy:groovy-jsr223'
+	api 'joda-time:joda-time'
+	api 'com.google.guava:guava'
+	api 'com.github.zafarkhaja:java-semver'
+	api platform('tools.jackson:jackson-bom')
+	api 'com.fasterxml.jackson.core:jackson-annotations'
+
+	implementation 'org.slf4j:slf4j-api'
+	implementation 'org.apache.groovy:groovy-templates'
+	implementation 'tools.jackson.dataformat:jackson-dataformat-yaml'
+
+	testImplementation 'org.junit.jupiter:junit-jupiter'
+	testImplementation 'org.hamcrest:hamcrest'
+
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}

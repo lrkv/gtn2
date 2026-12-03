@@ -1,0 +1,6 @@
+items:
+- id: outputs
+  filename: default
+  name:
+    default: Outputs
+    cs: Výstupy

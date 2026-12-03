@@ -1,0 +1,134 @@
+plugins {
+	id 'io.spring.dependency-management' apply false
+	id 'net.parostroj.versioning'
+	id 'io.github.ben-manes.versions'
+}
+
+def nonJavaProjectsFilter = []
+
+def outputJavaVersion = (project.findProperty('javaVersion') ?: 21) as int
+
+subprojects { prj ->
+	apply plugin: 'io.spring.dependency-management'
+	apply plugin: 'net.parostroj.versioning'
+
+	group = 'net.parostroj'
+	version = scmVersion.projectVersion
+
+	repositories {
+		mavenCentral()
+	}
+
+	dependencyManagement {
+		dependencies {
+			dependency 'org.jgrapht:jgrapht-core:1.5.3', {
+				exclude 'org.apfloat:apfloat'
+			}
+			dependency 'org.apache.groovy:groovy-templates:6.0.0'
+			dependency 'org.apache.groovy:groovy-jsr223:6.0.0'
+			dependency 'org.slf4j:slf4j-api:2.0.20'
+			dependency 'org.slf4j:jcl-over-slf4j:2.0.20'
+			dependency 'joda-time:joda-time:2.15.0'
+			dependency 'com.google.guava:guava:33.7.2-jre', {
+				exclude 'com.google.code.findbugs:jsr305'
+				exclude 'com.google.j2objc:j2objc-annotations'
+				exclude 'com.google.errorprone:error_prone_annotations'
+				exclude 'org.codehaus.mojo:animal-sniffer-annotations'
+				exclude 'org.checkerframework:checker-compat-qual'
+				exclude 'org.checkerframework:checker-qual'
+				exclude 'com.google.guava:listenablefuture'
+			}
+			dependency 'org.apache.xmlgraphics:fop:2.11', {
+				exclude 'org.apache.xmlgraphics:batik-extension'
+				exclude 'commons-logging:commons-logging'
+				exclude 'org.apache.pdfbox:fontbox'
+				exclude 'xalan:xalan'
+				exclude 'xml-apis:xml-apis'
+				exclude 'javax.servlet:servlet-api'
+				exclude 'org.apache.ant:ant'
+				exclude 'javax.media:jai-core'
+				exclude 'com.sun.media:jai-codec'
+				exclude 'com.thoughtworks.qdox:qdox'
+			}
+			dependency 'org.beanfabrics:beanfabrics-core:1.5.0'
+			dependency 'org.beanfabrics:beanfabrics-swing:1.5.0'
+			dependency 'org.swinglabs:jxlayer:3.0.4'
+			dependency 'com.fifesoft:rsyntaxtextarea:4.0.1'
+			dependency 'com.github.vlsi.mxgraph:jgraphx:4.2.2'
+			dependency 'org.apache.logging.log4j:log4j-slf4j2-impl:2.26.1'
+			dependency 'org.apache.logging.log4j:log4j-core:2.26.1'
+			dependency 'com.github.zafarkhaja:java-semver:0.10.2'
+			dependency 'org.glassfish.jaxb:jaxb-runtime:4.0.9', {
+				exclude 'org.glassfish.jaxb:txw2'
+				exclude 'org.eclipse.angus:angus-activation'
+			}
+			dependency 'jakarta.xml.bind:jakarta.xml.bind-api:4.0.5'
+			dependency 'org.junit.jupiter:junit-jupiter:6.1.3'
+			dependency 'org.hamcrest:hamcrest:3.0'
+			dependency 'io.smallrye.reactive:mutiny:3.3.0'
+			dependency 'tools.jackson:jackson-bom:3.2.3'
+			dependency 'com.fasterxml.jackson.core:jackson-annotations:2.22'
+			dependency 'org.apache.commons:commons-configuration2:2.15.1', {
+				exclude 'commons-logging:commons-logging'
+			}
+			dependency 'xalan:xalan:2.7.3'
+			dependency 'xalan:serializer:2.7.3'
+		}
+	}
+
+	if (prj.name in nonJavaProjectsFilter) {
+		return
+	}
+
+	apply plugin: 'java-library'
+	apply plugin: 'maven-publish'
+
+	publishing {
+		publications {
+			maven(MavenPublication) {
+				from components.java
+				versionMapping {
+					usage('java-api') {
+						fromResolutionResult()
+					}
+					usage('java-runtime') {
+						fromResolutionResult()
+					}
+				}
+			}
+		}
+	}
+
+	tasks.withType(JavaCompile).configureEach {
+		options.release.set(outputJavaVersion)
+		options.encoding = 'utf-8'
+	}
+
+	tasks.named('test').configure {
+		useJUnitPlatform()
+	}
+
+	tasks.named('jar').configure {
+		manifest {
+			attributes(
+				"Specification-Title": prj.name,
+				"Specification-Version": scmVersion.baseVersion,
+				"Implementation-Title": prj.name,
+				"Implementation-Version-Short": scmVersion.shortVersion,
+				"Permissions": "all-permissions"
+			)
+		}
+	}
+
+	project.tasks.withType(Jar).configureEach { task ->
+		task.doFirst {
+			manifest {
+				attributes(
+					"Build-Id": scmVersion.buildId,
+					"Build-Time": scmVersion.buildTimestamp,
+					"Implementation-Version": scmVersion.distVersion,
+				)
+			}
+		}
+	}
+}

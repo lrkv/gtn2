@@ -1,0 +1,28 @@
+plugins {
+    id "java-gradle-plugin"
+    id "groovy"
+}
+
+group = 'net.parostroj.versioning'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+    gradlePluginPortal()
+}
+
+dependencies {
+    implementation 'com.github.zafarkhaja:java-semver:0.10.2'
+    implementation 'org.ajoberstar.grgit:grgit-gradle:5.3.3'
+    implementation 'org.ajoberstar.grgit:grgit-core:5.3.3'
+    implementation localGroovy()
+}
+
+gradlePlugin {
+    plugins {
+        register('versionPlugin') {
+            id = 'net.parostroj.versioning'
+            implementationClass = 'net.parostroj.plugin.version.VersionPlugin'
+        }
+    }
+}

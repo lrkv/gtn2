@@ -1,0 +1,70 @@
+items:
+  - id: recalculate
+    filename: recalculate.groovy
+    name:
+      default: Recalculate
+      cs: Přepočítat vlaky
+      sk: Přepočítať vlaky
+  - id: remove_weights
+    filename: remove_weights.groovy
+    name:
+      default: Remove weights
+      cs: Odstranit specifikaci zátěže
+      sk: Odstrániť špecifikáciu záťaže
+  - id: hide_length
+    filename: hide_length.groovy
+    name:
+      default: Do not show length
+      cs: Skrýt max. délku vlaku
+      sk: Skryť max. dĺžku vlaku
+  - id: show_length
+    filename: show_length.groovy
+    name:
+      default: Show length
+      cs: Zobrazit max. délku vlaku
+      sk: Zobraziť max. dĺžku vlaku
+  - id: remove_interval_speed
+    filename: remove_interval_speed.groovy
+    name:
+      default: Remove interval speed
+      cs: Odstranit omezení rychlosti
+      sk: Odstrániť obmedzenie rýchlosti
+  - id: copy_engines_to_engineers
+    filename: copy_engines_to_engineers.groovy
+    name:
+      default: Copy engine to engineers circulations
+      cs: Zkopíruj oběhy vozidel do turnusů
+      sk: Skopíruj šablóny výstupov do výstupov
+  - id: copy_output_templates_to_outputs
+    filename: copy_output_templates_to_outputs.groovy
+    name:
+      default: Create default outputs
+      cs: Vytvoření výchozích výstupů
+      sk: Vytvorenie predvolených výstupov
+  - id: fix_connectors
+    filename: fix_connectors.groovy
+    name:
+      default: Fix connector sides
+      cs: Oprav strany kolejí na zhlaví
+      sk: Oprav strany koľají na zhlaví
+  - id: fix_train_tracks
+    filename: fix_train_tracks.groovy
+    name:
+      default: Fix invalid train tracks
+      cs: Oprav špatné koleje u vlaků
+      sk: Oprav nesprávne koľaje pri vlakoch
+  - id: clean_managed_freight
+    filename: clean_managed_freight.groovy
+    name:
+      default: Clean managed freight
+      cs: Vyčistit nákladní dopravu
+  - id: copy_output_templates_to_included
+    filename: copy_output_templates_to_included.groovy
+    name:
+      default: Include embedded output templates (raw)
+      cs: Vlož vestavěné šablony výstupů (raw)
+  - id: copy_included_output_templates_to_outputs
+    filename: copy_included_output_templates_to_outputs.groovy
+    name:
+      default: Create outputs from included templates (raw)
+      cs: Vytvoření výstupů z vložených šablon (raw)

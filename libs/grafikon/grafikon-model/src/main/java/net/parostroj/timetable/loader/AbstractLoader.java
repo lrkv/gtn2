@@ -1,0 +1,56 @@
+package net.parostroj.timetable.loader;
+
+import net.parostroj.timetable.model.ls.LSException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import tools.jackson.dataformat.yaml.YAMLMapper;
+
+import java.io.IOException;
+import java.io.InputStream;
+
+abstract class AbstractLoader<T, I extends AutoCloseable> implements DataItemLoader<T> {
+
+    private static final Logger log = LoggerFactory.getLogger(AbstractLoader.class);
+
+    private DataItemList itemList;
+    private final LoadDelegate<T, I> loadDelegate;
+
+    AbstractLoader(LoadDelegate<T, I> loadDelegate) {
+        this.loadDelegate = loadDelegate;
+    }
+
+    @Override
+    public DataItemList loadList() throws LSException {
+        if (itemList == null) {
+            // load item list
+            YAMLMapper mapper = YAMLMapper.builder().build();
+            try (InputStream is = getItemListStream()) {
+                itemList = mapper.readValue(is, DataItemList.class);
+                log.debug("Loaded list of items: {}", this);
+            } catch (IOException e) {
+                throw new LSException("Error reading list of items: " + e.getMessage(), e);
+            }
+        }
+        return itemList;
+    }
+
+    protected abstract InputStream getItemListStream() throws IOException;
+
+    @Override
+    public T loadItem(DataItem item) throws LSException {
+        // if no filename is defined - return null
+        if (item.filename() == null) {
+            return null;
+        }
+        // create file with item location
+        T instance;
+        try (I is = getItemSource(item)) {
+            instance = loadDelegate.load(is, item);
+        } catch (Exception e) {
+            throw new LSException("Error loading item: " + e.getMessage(), e);
+        }
+        return instance;
+    }
+
+    protected abstract I getItemSource(DataItem item) throws IOException;
+}

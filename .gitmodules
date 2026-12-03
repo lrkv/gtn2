@@ -1,0 +1,3 @@
+[submodule "libs/grafikon"]
+	path = libs/grafikon
+	url = https://github.com/jub77/grafikon.git

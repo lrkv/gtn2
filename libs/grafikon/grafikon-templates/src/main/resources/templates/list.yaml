@@ -1,0 +1,17 @@
+items:
+- id: czsk
+  filename: czsk
+  name:
+    default: Czech/Slovak (ČSD)
+    cs: Česká/Slovenská (ČSD)
+- id: pl
+  filename: pl
+  name:
+    default: Polish (PKP)
+    cs: Polská (PKP)
+    pl: Polski (PKP)
+- id: empty
+  filename: empty
+  name:
+    default: Empty
+    cs: Prázdná

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GTN – grafikon</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <header class="toolbar">
+    <span class="brand">GTN</span>
+    <span id="timetable-name" class="muted">—</span>
+    <label>Trať <select id="route-select"></select></label>
+    <label>Rozsah
+      <select id="span-select">
+        <option value="1800">30 min</option>
+        <option value="3600">1 h</option>
+        <option value="7200" selected>2 h</option>
+        <option value="14400">4 h</option>
+        <option value="28800">8 h</option>
+      </select>
+    </label>
+    <label class="check"><input type="checkbox" id="follow" checked /> Sledovat čas</label>
+    <label class="upload">Nahrát grafikon (.gtm)
+      <input type="file" id="upload" accept=".gtm" hidden />
+    </label>
+    <span class="spacer"></span>
+    <span id="connection" class="badge">odpojeno</span>
+    <span id="clock" class="clock">--:--:--</span>
+  </header>
+  <main>
+    <canvas id="grafikon"></canvas>
+    <div id="message" class="message" hidden></div>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
